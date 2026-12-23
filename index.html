@@ -174,7 +174,7 @@ body{font-family:"Inter",Arial,sans-serif;background:#f7f5f0;color:#1a1a1a;heigh
 .ov-table tbody tr.ov-row-finished td{color:#cc0000;}
 .ov-table td{padding:0 10px;text-align:center;font-weight:700;color:#0d1f3c;overflow:hidden;white-space:nowrap;}
 .ov-table td:first-child{text-align:left;font-family:"Crimson Pro",Georgia,serif;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;}
-.ov-name-text{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;width:100%;}
+.ov-name-text{white-space:normal;overflow-wrap:anywhere;line-height:1.1;min-width:0;width:100%;}
 .ov-name-extras{display:flex;align-items:center;flex-wrap:wrap;gap:0;}
 .ov-table td:last-child{font-size:1.3em;}
 .ov-passed{color:#cc0000;}
@@ -651,6 +651,11 @@ function renderOverview(){
       "</td><td class=\""+cls("end")+"\" style=\"font-size:"+endfs.toFixed(1)+"px;font-weight:900\">"+fmt(ex.end)+"</td></tr>";
   });
   tbody.innerHTML=rows;
+  /* Long names wrap; shrink any that would make its row taller than planned */
+  tbody.querySelectorAll("tr").forEach(function(tr){
+    var td=tr.cells[0];
+    for(var s=namefs;s>12&&tr.offsetHeight>rowH+1;s--) td.style.fontSize=(s-1)+"px";
+  });
 }
 
 /* ══ CLOCK TICK ══ */
