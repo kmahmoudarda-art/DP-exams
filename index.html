@@ -4,8 +4,6 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>IB Exam Timer — GEMS World Academy Dubai</title>
-<link rel="preconnect" href="https://fonts.googleapis.com/">
-<link href="./IB Exam Timer — GEMS World Academy Dubai_files/css2" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;}
 body{font-family:"Inter",Arial,sans-serif;background:#f7f5f0;color:#1a1a1a;height:100vh;overflow:hidden;}
@@ -559,6 +557,7 @@ function fmtR(s){
   if(h>0)return pad(h)+":"+pad(m)+":"+pad(sc);
   return pad(m)+":"+pad(sc);
 }
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
 function pad(n){return String(n).padStart(2,"0");}
 function fmt(t){return pad(t.h)+":"+pad(t.m);}
 function getNext(ex){
@@ -642,7 +641,7 @@ function renderOverview(){
     var extras=(ex.extra?"<span class=\"ov-extra-pill\">+25%</span>":"")+deleteBtn+delChip;
     var rowCls=isFinished?"ov-row-finished":"";
     rows+="<tr class=\""+rowCls+"\" style=\"height:"+rowH+"px\">"+
-      "<td style=\"font-size:"+namefs.toFixed(1)+"px\">"+"<span class=\"ov-name-text\">"+ex.name+"</span>"+(extras?"<span class=\"ov-name-extras\">"+extras+"</span>":"")+
+      "<td style=\"font-size:"+namefs.toFixed(1)+"px\">"+"<span class=\"ov-name-text\">"+esc(ex.name)+"</span>"+(extras?"<span class=\"ov-name-extras\">"+extras+"</span>":"")+
       "</td><td class=\""+cls("start")+"\" style=\"font-size:"+fs.toFixed(1)+"px\">"+fmt(ex.start)+
       "</td><td class=\""+cls("m30")+"\" style=\"font-size:"+fs.toFixed(1)+"px\">"+fmt(ex.m30)+
       "</td><td class=\""+cls("m5")+"\" style=\"font-size:"+fs.toFixed(1)+"px\">"+fmt(ex.m5)+
